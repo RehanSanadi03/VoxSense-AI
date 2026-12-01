@@ -93,6 +93,8 @@ This project uses the **CREMA-D (Crowd-Sourced Emotional Multimodal Actors Datas
 
 Place all `.wav` files inside `data/AudioWAV/` before running preprocessing.
 
+The repository does not include the raw audio, trained checkpoints, processed feature arrays, or generated results. These local files are excluded by `.gitignore`; run the pipeline below to create the processed data, model, and results.
+
 ## Installation & Setup
 
 ### 1. Create and Activate a Virtual Environment
@@ -111,19 +113,24 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install PyTorch (CUDA) and Project Dependencies
+### 2. Install Project Dependencies
 
-Install the CUDA-enabled PyTorch wheel matching your NVIDIA GPU driver (for example, `cu128`), followed by the remaining libraries:
+Install the project dependencies:
 
 ```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
-pip install librosa soundfile numpy scikit-learn matplotlib seaborn tqdm transformers accelerate gradio
+pip install -r requirements.txt
 ```
 
-Verify GPU availability:
+For NVIDIA GPU acceleration, install the CUDA-enabled PyTorch wheel matching your driver (for example, `cu128`):
 
 ```bash
-python -c "import torch; print('CUDA:', torch.cuda.is_available(), '| GPU:', torch.cuda.get_device_name(0))"
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+```
+
+Verify GPU availability (the GPU name is printed when CUDA is available):
+
+```bash
+python -c "import torch; print('CUDA:', torch.cuda.is_available(), '| GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'Not available')"
 ```
 
 ## Usage Pipeline

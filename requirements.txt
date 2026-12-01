@@ -1,0 +1,11 @@
+torch
+librosa
+soundfile
+numpy
+scikit-learn
+matplotlib
+seaborn
+tqdm
+transformers
+accelerate
+gradio

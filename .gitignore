@@ -1,0 +1,32 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Local environment variables and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Dataset and generated project artifacts
+/data/
+/processed_data/
+/saved_models/
+/results/
+
+# Test, build, and notebook artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
